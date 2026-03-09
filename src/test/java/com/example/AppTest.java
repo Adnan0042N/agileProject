@@ -1,3 +1,5 @@
+package com.example;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.lang.reflect.Method;
@@ -8,13 +10,18 @@ public class AppTest {
     // Embedded calculator logic
     public static double calculate(double num1, double num2, char op) {
         switch (op) {
-            case '+': return num1 + num2;
-            case '-': return num1 - num2;
-            case '*': return num1 * num2;
+            case '+':
+                return num1 + num2;
+            case '-':
+                return num1 - num2;
+            case '*':
+                return num1 * num2;
             case '/':
-                if (num2 == 0) throw new IllegalArgumentException("Division by zero!");
+                if (num2 == 0)
+                    throw new IllegalArgumentException("Division by zero!");
                 return num1 / num2;
-            default: throw new IllegalArgumentException("Invalid operator!");
+            default:
+                throw new IllegalArgumentException("Invalid operator!");
         }
     }
 
