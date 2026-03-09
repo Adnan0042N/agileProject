@@ -1,26 +1,24 @@
 pipeline {
     agent any
-    tools {
-        maven 'Maven'  // Match your Jenkins Maven tool name
-        jdk 'JDK 21'   // Match your JDK tool name
-    }
+    
     stages {
         stage('Compile') {
             steps {
-                sh 'mvn compile'
+                bat 'mvn compile'  // Use 'bat' for Windows
             }
         }
         stage('Test') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
         stage('Build') {
             steps {
-                sh 'mvn clean install'
+                bat 'mvn clean install'
             }
         }
     }
+    
     post {
         always {
             archiveArtifacts artifacts: 'target/*.jar', allowEmptyArchive: true
